@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Login</title>
+
+<style>
+body{
+font-family:Arial;
+background:#2b7cff;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.box{
+background:white;
+padding:30px;
+border-radius:8px;
+width:300px;
+}
+
+input{
+width:100%;
+padding:10px;
+margin:5px 0;
+}
+
+button{
+width:100%;
+padding:10px;
+background:#2b7cff;
+color:white;
+border:none;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+<h2>Check Result</h2>
+
+<input id="studentId" placeholder="Enter Student ID">
+
+<button onclick="viewResult()">View Result</button>
+</div>
+
+<script>
+
+function viewResult(){
+
+let id = document.getElementById("studentId").value.trim();
+
+if(id===""){
+alert("Enter ID");
+return;
+}
+
+let data = localStorage.getItem("result_" + id);
+
+if(!data){
+alert("Student not found");
+return;
+}
+
+localStorage.setItem("currentStudent", id);
+
+window.location.href="result.html";
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Dashboard</title>
+<style>
+body{font-family:Arial;background:#f4f6fb;padding:20px;}
+.box{background:white;padding:20px;max-width:700px;margin:auto;}
+input{display:block;width:100%;padding:10px;margin:5px 0;}
+button{padding:10px;margin-top:5px;background:#2b7cff;color:white;border:none;cursor:pointer;}
+.logout{background:black;}
+.student{border:1px solid #ddd;padding:8px;margin:5px 0;cursor:pointer;}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Admin Dashboard</h2>
+
+<input id="studentId" placeholder="Student ID">
+<input id="name" placeholder="Student Name">
+<input id="class" placeholder="Class">
+<input id="term" placeholder="Term">
+<input id="session" placeholder="Session">
+<label>Student Photo</label>
+<input type="file" id="photo" accept="image/*">
+
+<input id="math" placeholder="Mathematics">
+<input id="eng" placeholder="English">
+<input id="bio" placeholder="Biology">
+<input id="chem" placeholder="Chemistry">
+<input id="phy" placeholder="Physics">
+<input id="geo" placeholder="Geography">
+<input id="econ" placeholder="Economics">
+<input id="crs" placeholder="CRS">
+<input id="agric" placeholder="Agric">
+<input id="civic" placeholder="Civic">
+
+<button onclick="saveStudent()">Save</button>
+<button onclick="deleteStudent()">Delete</button>
+<button class="logout" onclick="logout()">Logout</button>
+
+<h3>Students</h3>
+<div id="list"></div>
+
+</div>
+
+<script>
+
+if(localStorage.getItem("adminLoggedIn")!=="true"){
+window.location.href="admin-login.html";
+}
+
+function saveStudent(){
+
+let id=document.getElementById("studentId").value.trim();
+if(!id){alert("Enter ID");return;}
+
+let file=document.getElementById("photo").files[0];
+
+if(file){
+
+let reader=new FileReader();
+
+reader.onload=function(e){
+
+let img=new Image();
+
+img.onload=function(){
+
+let canvas=document.createElement("canvas");
+let ctx=canvas.getContext("2d");
+
+canvas.width=120;
+canvas.height=120;
+
+ctx.drawImage(img,0,0,120,120);
+
+let photo=canvas.toDataURL("image/jpeg",0.6);
+
+store(photo);
+
+};
+
+img.src=e.target.result;
+
+};
+
+reader.readAsDataURL(file);
+
+}else{
+store("");
+}
+
+function store(photo){
+
+let data={
+name:document.getElementById("name").value,
+class:document.getElementById("class").value,
+term:document.getElementById("term").value,
+session:document.getElementById("session").value,
+
+math:document.getElementById("math").value,
+eng:document.getElementById("eng").value,
+bio:document.getElementById("bio").value,
+chem:document.getElementById("chem").value,
+phy:document.getElementById("phy").value,
+geo:document.getElementById("geo").value,
+econ:document.getElementById("econ").value,
+crs:document.getElementById("crs").value,
+agric:document.getElementById("agric").value,
+civic:document.getElementById("civic").value,
+
+photo:photo
+};
+
+localStorage.setItem("result_"+id,JSON.stringify(data));
+
+loadStudents();
+clearForm();
+
+}
+
+}
+
+function loadStudents(){
+
+let list=document.getElementById("list");
+list.innerHTML="";
+
+for(let i=0;i<localStorage.length;i++){
+
+let key=localStorage.key(i);
+
+if(key.startsWith("result_")){
+
+let id=key.replace("result_","");
+let data=JSON.parse(localStorage.getItem(key));
+
+let div=document.createElement("div");
+div.className="student";
+div.innerHTML=data.name+" - "+data.class;
+
+div.onclick=function(){
+editStudent(id);
+};
+
+list.appendChild(div);
+}
+}
+}
+
+function editStudent(id){
+
+let data=JSON.parse(localStorage.getItem("result_"+id));
+
+document.getElementById("studentId").value=id;
+document.getElementById("name").value=data.name||"";
+document.getElementById("class").value=data.class||"";
+document.getElementById("term").value=data.term||"";
+document.getElementById("session").value=data.session||"";
+
+document.getElementById("math").value=data.math||"";
+document.getElementById("eng").value=data.eng||"";
+document.getElementById("bio").value=data.bio||"";
+document.getElementById("chem").value=data.chem||"";
+document.getElementById("phy").value=data.phy||"";
+document.getElementById("geo").value=data.geo||"";
+document.getElementById("econ").value=data.econ||"";
+document.getElementById("crs").value=data.crs||"";
+document.getElementById("agric").value=data.agric||"";
+document.getElementById("civic").value=data.civic||"";
+}
+
+function deleteStudent(){
+
+let id=document.getElementById("studentId").value.trim();
+if(!id){alert("Select student");return;}
+
+localStorage.removeItem("result_"+id);
+
+loadStudents();
+clearForm();
+}
+
+function clearForm(){
+document.querySelectorAll("input").forEach(i=>i.value="");
+}
+
+function logout(){
+localStorage.removeItem("adminLoggedIn");
+window.location.href="admin-login.html";
+}
+
+loadStudents();
+
+</script>
+
+</body>
+</html>

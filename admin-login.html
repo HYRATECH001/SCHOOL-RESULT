@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Login</title>
+
+<style>
+body{
+font-family:Arial;
+background:#2b7cff;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.box{
+background:white;
+padding:30px;
+border-radius:8px;
+width:300px;
+}
+
+input{
+width:100%;
+padding:10px;
+margin:5px 0;
+}
+
+button{
+width:100%;
+padding:10px;
+background:#2b7cff;
+color:white;
+border:none;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+<h2>Admin Login</h2>
+
+<input id="username" placeholder="Username">
+<input id="password" type="password" placeholder="Password">
+
+<button onclick="login()">Login</button>
+</div>
+
+<script>
+function login(){
+
+var user = document.getElementById("username").value;
+var pass = document.getElementById("password").value;
+
+if(user==="admin" && pass==="1234"){
+localStorage.setItem("adminLoggedIn","true");
+window.location.href="admin.html";
+}else{
+alert("Wrong login");
+}
+
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>HYRATECH Result Portal</title>
+
+<style>
+body{
+font-family:Arial;
+background:linear-gradient(to right,#2b7cff,#00c6ff);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+margin:0;
+}
+
+.card{
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 0 15px rgba(0,0,0,0.2);
+text-align:center;
+width:320px;
+}
+
+h1{
+color:#2b7cff;
+margin-bottom:5px;
+}
+
+.subtitle{
+color:#555;
+margin-bottom:20px;
+}
+
+input{
+width:100%;
+padding:10px;
+margin:10px 0;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#2b7cff;
+color:white;
+border:none;
+border-radius:5px;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#1f5fd1;
+}
+
+.footer{
+margin-top:15px;
+font-size:12px;
+color:#888;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>HYRATECH</h1>
+<p class="subtitle">Student Result Portal</p>
+
+<input id="search" placeholder="Enter Student ID or Name">
+
+<button onclick="login()">Check Result</button>
+
+<p id="error" style="color:red;"></p>
+
+<div class="footer">
+Powered by HYRATECH Technologies
+</div>
+
+</div>
+
+<script>
+
+<script>
+function login(){
+
+var search = document.getElementById("search").value.trim();
+
+if(search === ""){
+document.getElementById("error").innerText = "Enter Student ID or Name";
+return;
+}
+
+// search by ID (case insensitive)
+for(var i=0;i<localStorage.length;i++){
+
+var key = localStorage.key(i);
+
+if(key.startsWith("result_")){
+var id = key.replace("result_","");
+
+if(id.toLowerCase() === search.toLowerCase()){
+localStorage.setItem("currentStudent", id);
+window.location.href = "result.html";
+return;
+}
+
+var obj = JSON.parse(localStorage.getItem(key));
+
+if(obj.name && obj.name.toLowerCase() === search.toLowerCase()){
+localStorage.setItem("currentStudent", id);
+window.location.href = "result.html";
+return;
+}
+
+}
+
+}
+
+document.getElementById("error").innerText = "Student not found";
+
+}
+</script>
+
+</body>
+</html>
